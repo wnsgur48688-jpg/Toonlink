@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>툰링크 (ToonLink) - 수수료 0원 애니메이션 직거래 매칭 채널</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+        :root {
+            --bg-ivory: #FAF9F6;
+            --primary-navy: #1E293B;
+            --accent-coral: #FF5A36;
+            --accent-coral-hover: #E04826;
+            --card-white: #FFFFFF;
+            --text-dark: #111827;
+            --text-gray: #4B5563;
+            --border-light: #E5E7EB;
+            --notice-bg: #F1F5F9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-ivory);
+            color: var(--text-dark);
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background-color: var(--primary-navy);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 64px 20px 72px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 90, 54, 0.2);
+            color: #FF8A70;
+            border: 1px solid #FF5A36;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        header p.slogan {
+            font-size: 1.2rem;
+            color: #CBD5E1;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--accent-coral);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 16px 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(255, 90, 54, 0.4);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-coral-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Empathy Box */
+        .empathy-card {
+            background-color: var(--card-white);
+            border-radius: 16px;
+            padding: 36px 28px;
+            margin-top: -36px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .empathy-card .quote {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .empathy-card .sub-quote {
+            font-size: 1rem;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .empathy-card .highlight-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-coral);
+        }
+
+        /* Section Titles */
+        section {
+            padding: 56px 0;
+        }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            margin-bottom: 32px;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-item {
+            background-color: var(--card-white);
+            padding: 28px 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .feature-item h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+
+        /* Reviews Section */
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .review-card {
+            background-color: var(--card-white);
+            padding: 24px;
+            border-radius: 14px;
+            border-left: 5px solid var(--accent-coral);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .review-card p.review-text {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .review-card span.reviewer {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+
+        /* FAQ Section */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background-color: var(--card-white);
+            padding: 22px 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+        }
+
+        .faq-q {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 8px;
+        }
+
+        .faq-a {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+
+        /* Application Form Section (참고 이미지 양식 반영) */
+        .form-wrapper {
+            background-color: var(--card-white);
+            border: 2px solid var(--primary-navy);
+            border-radius: 18px;
+            padding: 36px 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 48px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .form-header h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+
+        .notice-box {
+            background-color: var(--notice-bg);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 28px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .notice-box strong {
+            display: block;
+            color: var(--accent-coral);
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .notice-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .notice-box li {
+            margin-bottom: 4px;
+            color: var(--text-gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-group label span.req {
+            color: var(--accent-coral);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background-color: #FAFAFA;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-navy);
+            background-color: #FFFFFF;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 24px 0;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-navy);
+            cursor: pointer;
+        }
+
+        .submit-form-btn {
+            width: 100%;
+            background-color: var(--primary-navy);
+            color: #FFFFFF;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-form-btn:hover {
+            background-color: #0F172A;
+        }
+
+        /* Bottom Survey CTA Banner */
+        .bottom-cta {
+            background-color: var(--primary-navy);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 48px 20px;
+            border-radius: 20px;
+            margin-bottom: 48px;
+        }
+
+        .bottom-cta h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .bottom-cta p {
+            color: #CBD5E1;
+            margin-bottom: 28px;
+            font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 20px 48px;
+            font-size: 0.875rem;
+            color: var(--text-gray);
+        }
+
+        /* Responsive Media Query */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            header p.slogan {
+                font-size: 1.05rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-btn {
+                width: 100%;
+                padding: 16px 20px;
+                font-size: 1rem;
+            }
+            .form-wrapper {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <span class="badge">2D 애니메이터 & 전공생 전용 직거래 채널</span>
+            <h1>툰링크 (ToonLink)</h1>
+            <p class="slogan">먹튀 걱정 없이, 수수료 떼일 일 없이 안전하게 연결되는 애니메이션 직거래</p>
+            <a href="#apply-form" class="cta-btn">수수료 0원 베타 테스트 작가 사전 신청하기</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hook & Empathy Section -->
+        <div class="empathy-card">
+            <p class="quote">"밤새워 한 프레임씩 깎아 만든 내 애니메이션 작업물,<br>정산일에 수수료 20% 떼이고 허탈했던 적 있나요?"</p>
+            <p class="sub-quote">비싼 그래픽 툴 구독료라도 벌어보려고 트위터 DM으로 직거래를 받자니 먹튀당할까 봐 불안하고,<br>내 그림체도 제대로 안 보고 무리한 수정을 요구하는 의뢰인 때문에 진 빠진 적 있다면 주목해 주세요.</p>
+            <p class="highlight-text">이제 툰링크가 안전 결제 가이드와 작풍 큐레이션으로 내 작업값을 100% 지켜드립니다.</p>
+        </div>
+
+        <!-- Solution / Core Features Section -->
+        <section>
+            <h2 class="section-title">왜 툰링크(ToonLink)인가요?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">💸</span>
+                    <h3>창작자 수수료 0원</h3>
+                    <p>기존 외주 플랫폼처럼 20%씩 떼어가는 중개 수수료가 전혀 없습니다. 밤새워 작업한 정당한 대가를 100% 온전히 가져가세요.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🛡️</span>
+                    <h3>먹튀 차단 안전 거래</h3>
+                    <p>SNS 익명 DM 거래의 불안함을 없애기 위해 표준 계약서 양식과 단계별(선입금-러프-완성) 안전 결제 가이드를 제공합니다.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🎨</span>
+                    <h3>작풍별 정밀 큐레이션</h3>
+                    <p>고전 2D 카툰풍, 셀 애니메이션 등 작가 고유의 화풍과 연출 강점을 세분화하여, 내 스타일을 진짜 원하는 의뢰인만 연결합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section style="padding-top: 16px;">
+            <h2 class="section-title">베타 참여 창작자들의 생생한 후기</h2>
+            <div class="review-list">
+                <div class="review-card">
+                    <p class="review-text">"기존 플랫폼에서 수수료 떼일 때마다 최저시급도 안 나와서 현타가 컸는데, 툰링크를 통해 작업비를 1원도 안 떼이고 정산받아서 툴 구독료 걱정을 덜었어요!"</p>
+                    <span class="reviewer">- 중부대 만화애니메이션학전공 2학년 이아* 님</span>
+                </div>
+                <div class="review-card">
+                    <p class="review-text">"제 특유의 과장된 카툰풍 움직임을 이해해 주는 의뢰인만 딱 골라서 매칭해 주시니까 불필요한 수정 요구 없이 정말 신나게 작업했습니다."</p>
+                    <span class="reviewer">- 프리랜서 2D 애니메이터 최준* 님</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section style="padding-top: 16px;">
+            <h2 class="section-title">자주 묻는 질문 (FAQ)</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <p class="faq-q">Q. 정말 창작자에게 중개 수수료를 단 1원도 받지 않나요?</p>
+                    <p class="faq-a">A. 네, 맞습니다. 툰링크는 창작자가 정당한 작업 대가를 온전히 가져가는 것을 최우선 가치로 두기 때문에 작가 수수료 0원 정책을 유지합니다.</p>
+                </div>
+                <div class="faq-item">
+                    <p class="faq-q">Q. 직거래 시 대금 미지급(먹튀)이나 무리한 수정 요구는 어떻게 방지하나요?</p>
+                    <p class="faq-a">A. 매칭 전 의뢰인의 레퍼런스와 희망 스타일을 1차 검수하여 작풍이 맞는 작가만 연결하며, 기본 수정 횟수(2회)와 분할 결제가 명시된 표준 계약 가이드를 의무 적용합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Form Section (첫 사전 신청서 양식) -->
+        <div id="apply-form" class="form-wrapper">
+            <div class="form-header">
+                <h2>첫 사전 베타 작가 신청서</h2>
+                <p>툰링크 첫 번째 창작자 크루가 되신 것을 환영합니다! 아래 항목을 작성해 주세요.</p>
+            </div>
+
+            <div class="notice-box">
+                <strong>📌 [수수료 0원 및 안전 거래 안내]</strong>
+                <ul>
+                    <li>· 베타 기간 등록 비용 및 중개 수수료: <strong>0원 (작업 대금 100% 작가 정산)</strong></li>
+                    <li>· 먹튀 방지를 위해 모든 매칭은 단계별 분할 입금(선입금-러프-완성) 가이드를 따릅니다.</li>
+                    <li>· 신청서 제출 후 포트폴리오 및 작풍 분류 확인을 거쳐 개별 안내해 드립니다.</li>
+                </ul>
+            </div>
+
+            <form id="betaForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="artistName">작가 성함 (또는 활동 닉네임) <span class="req">*</span></label>
+                    <input type="text" id="artistName" class="form-control" placeholder="예: 이아진" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact">연락처 (휴대폰 번호 또는 오픈카톡 ID) <span class="req">*</span></label>
+                    <input type="text" id="contact" class="form-control" placeholder="010-0000-0000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="portfolio">포트폴리오 링크 (트위터, 인스타, 유튜브 등) <span class="req">*</span></label>
+                    <input type="text" id="portfolio" class="form-control" placeholder="예: https://x.com/my_animation (없다면 '추후 전달' 입력)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="styleSelect">주력 작화 스타일 및 작업 분야 <span class="req">*</span></label>
+                    <select id="styleSelect" class="form-control" required>
+                        <option value="" disabled selected>선택해 주세요</option>
+                        <option value="cartoon">고전 2D 카툰풍 / 슬랩스틱 움직임</option>
+                        <option value="cel">일본풍 셀 애니메이션 / 캐릭터 루프 움짤</option>
+                        <option value="shortform">유튜브 인트로 / 숏폼 밈(Meme) 애니메이션</option>
+                        <option value="etc">기타 개성 있는 인디 / 일러스트 모션</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="requestNote">희망하는 커미션 단가대 및 건의 사항</label>
+                    <textarea id="requestNote" class="form-control" placeholder="예: 5초 내외 숏폼 움직임 위주로 10만 원 선에서 작업하고 싶어요!"></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agreeCheck" required>
+                    <label for="agreeCheck" style="margin-bottom: 0; font-weight: 500; cursor: pointer;">위 안내된 안전 거래 가이드라인 및 개인정보 수집에 동의합니다. (필수)</label>
+                </div>
+
+                <button type="submit" class="submit-form-btn">베타 작가 신청서 제출하기 ✨</button>
+            </form>
+        </div>
+
+        <!-- Bottom Survey CTA (구글 폼 수요조사 링크 연결) -->
+        <div class="bottom-cta">
+            <h2>아직 고민 중이신가요? 의견만 남겨주셔도 큰 힘이 됩니다!</h2>
+            <p>1분 만에 끝나는 수요조사에 참여해 주시면, 창작자분들께 꼭 필요한 기능으로 보답하겠습니다.</p>
+            <a href="https://forms.gle/DGx3tyUsQrLgMh9H6" target="_blank" class="cta-btn">수요조사 참여하기 (구글 폼) →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 ToonLink (툰링크). All rights reserved. | 2D 애니메이션 창작자 직거래 매칭 프로젝트</p>
+    </footer>
+
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('artistName').value;
+            alert(name + ' 작가님, 툰링크 베타 테스트 사전 신청서가 성공적으로 접수되었습니다! 입력하신 연락처로 곧 안내해 드리겠습니다.');
+            document.getElementById('betaForm').reset();
+        }
+    </script>
+
+</body>
+</html>
